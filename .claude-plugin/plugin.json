@@ -1,0 +1,9 @@
+{
+  "name": "call-summary",
+  "version": "1.0.0",
+  "description": "Transcribe a call on your own computer, translate it and write a summary that holds only what was said.",
+  "author": { "name": "Relate Studio" },
+  "homepage": "https://github.com/relatetest/call-summary",
+  "repository": "https://github.com/relatetest/call-summary",
+  "license": "MIT"
+}

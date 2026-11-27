@@ -1,0 +1,32 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: No recordings or transcripts in git
+        run: |
+          found=$(git ls-files | grep -iE '\.(wav|mp3|m4a|ogg|opus|flac|mov|mp4|mkv|webm)$|(^|/)(transcript[^/]*\.(md|json)|summary_[^/]*\.md)$' || true)
+          if [ -n "$found" ]; then
+            echo "Calls are confidential. Remove these files from git:"
+            echo "$found"
+            exit 1
+          fi
+
+      - name: Tests (the skill's files, its scripts, the version)
+        run: python -I -m unittest discover -s tests -t . -v

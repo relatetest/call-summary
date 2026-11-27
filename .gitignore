@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Recordings and results: calls are confidential, never commit them
+transcript*.md
+transcript.json
+summary_*.md
+frames/
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.opus
+*.flac
+*.mov
+*.mp4
+*.mkv
+*.webm
